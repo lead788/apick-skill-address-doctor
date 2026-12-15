@@ -1,0 +1,26 @@
+{
+  "name": "apick-skill-address-doctor",
+  "version": "1.0.0",
+  "description": "주소 진단·입지 점수 스킬 — 주소를 표준화한 뒤 입지 점수까지 한 번에 계산해 주소 품질과 입지 평가를 함께 돌려줍니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "skill-address-doctor": "bin/skill-address-doctor.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/skill-address-doctor.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "claude-skill",
+    "address",
+    "location"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

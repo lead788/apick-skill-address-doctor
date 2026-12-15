@@ -1,0 +1,81 @@
+{
+  "id": "apick-skill-address-doctor",
+  "bin": "skill-address-doctor",
+  "title": "주소 진단·입지 점수 스킬",
+  "description": "주소를 표준화한 뒤 입지 점수까지 한 번에 계산해 주소 품질과 입지 평가를 함께 돌려줍니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "std",
+      "endpoint": "/rest/geo_standardize",
+      "params": {
+        "address": "{input}"
+      }
+    },
+    {
+      "id": "score",
+      "endpoint": "/rest/geo_site_score",
+      "params": {
+        "address": "{@std:normalized.roadAddress|normalized.full}"
+      },
+      "when": {
+        "ref": "@std:matched",
+        "op": "eq",
+        "value": "true"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "표준 주소",
+      "path": [
+        "normalized.roadAddress",
+        "normalized.full"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "우편번호",
+      "path": [
+        "zipcode"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "법정동코드",
+      "path": [
+        "codes.bjdongCode"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "일치도",
+      "path": [
+        "confidence"
+      ],
+      "step": "std"
+    },
+    {
+      "name": "입지 점수",
+      "path": [
+        "score"
+      ],
+      "step": "score",
+      "fmt": "num"
+    },
+    {
+      "name": "등급",
+      "path": [
+        "grade"
+      ],
+      "step": "score"
+    }
+  ]
+}

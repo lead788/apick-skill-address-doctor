@@ -1,0 +1,67 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소",
+  "sampleCsv": "주소,메모\r\n서울 강남구 역삼동 808,행1\r\n",
+  "sampleValues": [
+    "서울 강남구 역삼동 808"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_standardize": {
+      "matched": true,
+      "normalized": {
+        "full": "서울특별시 강남구 역삼동 808",
+        "roadAddress": "서울특별시 강남구 테헤란로 152",
+        "sido": "서울특별시",
+        "sigungu": "강남구",
+        "eupmyeondong": "역삼동"
+      },
+      "codes": {
+        "pnu": "1168010100108080000",
+        "bjdongCode": "1168010100",
+        "lawdCd": "11680"
+      },
+      "point": {
+        "x": 127.0250516,
+        "y": 37.5043681
+      },
+      "zipcode": "06123",
+      "confidence": "exact",
+      "warnings": [],
+      "cost": 30
+    },
+    "/rest/geo_site_score": {
+      "score": 78,
+      "grade": "B",
+      "summary": {
+        "total": 14
+      },
+      "cost": 50
+    }
+  },
+  "expect": {
+    "우편번호": "06123",
+    "입지 점수": 78,
+    "등급": "B"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울 강남구 역삼동 808",
+      "표준 주소": "서울특별시 강남구 테헤란로 152",
+      "우편번호": "06123",
+      "법정동코드": "1168010100",
+      "일치도": "exact",
+      "입지 점수": 78,
+      "등급": "B",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_standardize",
+    "/rest/geo_site_score"
+  ],
+  "expectedFirstParams": {
+    "address": "서울 강남구 역삼동 808"
+  }
+}
